@@ -93,6 +93,10 @@
   .status-line { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
   .status-line > div { min-width:0; }
   .badge { background:var(--black); color:var(--white); padding:2px 8px; font-size:12px; }
+  .ann { border:1.5px solid var(--black); padding:12px 14px; display:grid; gap:8px; }
+  .ann .h { font-size:10px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; }
+  .ann .tx { white-space:pre-line; font-size:14px; line-height:1.5; overflow-wrap:anywhere; }
+  .ann button { padding:10px; font-size:12px; }
 </style>
 </head>
 <body>
@@ -130,6 +134,7 @@
     <div><span>Уход</span><b id="m-out">—</b></div>
   </div>
   <div id="m-rewards" class="card" style="display:none"></div>
+  <div id="m-ann" style="display:grid;gap:10px"></div>
   <div id="m-queue" class="warn" style="display:none"></div>
   <div id="m-failed" class="warn" style="display:none"></div>
   <div class="row">
@@ -320,7 +325,7 @@ function submitPin() {
   if (pinBuf.length < 4) return;
   $('pin-ok').disabled = true; $('pin-msg').textContent = 'Проверяем…';
   api('status', { name: empName, pin: pinBuf }).then(function (r) {
-    if (r.ok) { session = { name: r.name, pin: pinBuf, dept: r.dept, today: r.today, requests: r.requests, photoRequired: r.photoRequired, streak: r.streak, badges: r.badges }; toMain(); }
+    if (r.ok) { session = { name: r.name, pin: pinBuf, dept: r.dept, today: r.today, requests: r.requests, photoRequired: r.photoRequired, streak: r.streak, badges: r.badges, ann: r.announcements || [] }; toMain(); }
     else if (r.network) {
       $('pin-msg').textContent = 'Нет связи с сервером.';
       $('pin-offline').style.display = 'block';
@@ -351,7 +356,7 @@ document.addEventListener('visibilitychange', function () {
 function toMain() {
   $('m-name').textContent = session.name;
   $('m-dept').textContent = session.dept || '';
-  drawToday(); drawQueue(); drawRequests(); drawRewards();
+  drawToday(); drawQueue(); drawRequests(); drawRewards(); drawAnn();
   show('main'); resetIdle();
   updateOnline();
   syncQueue();
@@ -364,7 +369,7 @@ function drawToday() {
 function refreshStatus() {
   if (!session) return;
   api('status', { name: session.name, pin: session.pin }).then(function (r) {
-    if (r.ok) { session.today = r.today; session.requests = r.requests; session.offlineMode = false; session.dept = r.dept; session.photoRequired = r.photoRequired; if (r.streak !== undefined) { session.streak = r.streak; session.badges = r.badges; } $('m-dept').textContent = r.dept || ''; drawToday(); drawRequests(); drawRewards(); }
+    if (r.ok) { session.today = r.today; session.requests = r.requests; session.offlineMode = false; session.dept = r.dept; session.photoRequired = r.photoRequired; if (r.streak !== undefined) { session.streak = r.streak; session.badges = r.badges; } if (r.announcements) { session.ann = r.announcements; drawAnn(); } $('m-dept').textContent = r.dept || ''; drawToday(); drawRequests(); drawRewards(); }
     else if (!r.network) toPin(r.message);
   });
 }
@@ -414,6 +419,24 @@ function loadHours() {
 }
 
 // Серия без опозданий и значки (сервер присылает streak и badges; если их нет — блок скрыт)
+// Объявления от руководителя: над кнопками «Приход»/«Уход», пока не нажата «Понятно»
+function drawAnn() {
+  var box = $('m-ann');
+  box.textContent = '';
+  (session && session.ann || []).forEach(function (a) {
+    var card = el('div', { 'class': 'ann' });
+    card.appendChild(el('div', { 'class': 'h' }, 'Объявление' + (a.date ? ' · ' + a.date : '')));
+    card.appendChild(el('div', { 'class': 'tx' }, a.text));
+    var b = el('button', null, 'Понятно');
+    b.onclick = function () {
+      session.ann = session.ann.filter(function (x) { return x.id !== a.id; });
+      drawAnn();
+      api('ack', { name: session.name, pin: session.pin, id: a.id });
+    };
+    card.appendChild(b);
+    box.appendChild(card);
+  });
+}
 function drawRewards() {
   var box = $('m-rewards');
   box.textContent = '';

@@ -7,16 +7,16 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Производство">
+<meta name="apple-mobile-web-app-title" content="–Я—А–Њ–Є–Ј–≤–Њ–і—Б—В–≤–Њ">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<title>Производство</title>
+<title>–Я—А–Њ–Є–Ј–≤–Њ–і—Б—В–≤–Њ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
 <style>
-  /* Стиль boca room: монохром, Montserrat, прямые углы, подписи заглавными */
+  /* –°—В–Є–ї—М boca room: –Љ–Њ–љ–Њ—Е—А–Њ–Љ, Montserrat, –њ—А—П–Љ—Л–µ —Г–≥–ї—Л, –њ–Њ–і–њ–Є—Б–Є –Ј–∞–≥–ї–∞–≤–љ—Л–Љ–Є */
   :root { --black:#111; --white:#fff; --paper:#f2f2f2; --line:#d9d9d9; --muted:#8a8a8a; --coral:#ff8562;
     --red:#b4483a; --amber:#a3781e; --blue:#4a6a8a; --font:"Montserrat","Helvetica Neue",Arial,sans-serif; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -42,7 +42,7 @@
   input, select, textarea { font:inherit; width:100%; max-width:100%; min-width:0; display:block; padding:12px; border:1px solid var(--line);
     border-radius:0; background:var(--white); color:var(--black); }
   input[type=date], input[type=time] { -webkit-appearance:none; appearance:none; min-height:46px; text-align:left; inline-size:100%; }
-  /* iPhone: выбранная дата/время по умолчанию стоит по центру и может распирать поле — прижимаем влево и не даём расти */
+  /* iPhone: –≤—Л–±—А–∞–љ–љ–∞—П –і–∞—В–∞/–≤—А–µ–Љ—П –њ–Њ —Г–Љ–Њ–ї—З–∞–љ–Є—О —Б—В–Њ–Є—В –њ–Њ —Ж–µ–љ—В—А—Г –Є –Љ–Њ–ґ–µ—В —А–∞—Б–њ–Є—А–∞—В—М –њ–Њ–ї–µ вАФ –њ—А–Є–ґ–Є–Љ–∞–µ–Љ –≤–ї–µ–≤–Њ –Є –љ–µ –і–∞—С–Љ —А–∞—Б—В–Є */
   input[type=date]::-webkit-date-and-time-value, input[type=time]::-webkit-date-and-time-value { text-align:left; margin:0; min-height:1.45em; }
   #scr-req .card, #q-times .row > div { min-width:0; overflow:hidden; }
   input:focus, select:focus, textarea:focus { outline:none; border-color:var(--black); }
@@ -93,20 +93,25 @@
   .status-line { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
   .status-line > div { min-width:0; }
   .badge { background:var(--black); color:var(--white); padding:2px 8px; font-size:12px; }
-  .ann { border:1.5px solid var(--black); padding:12px 14px; display:grid; gap:8px; }
-  .ann .h { font-size:10px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; }
-  .ann .tx { white-space:pre-line; font-size:14px; line-height:1.5; overflow-wrap:anywhere; }
-  .ann button { padding:10px; font-size:12px; }
+  .ann { border:3px solid #c62828; background:#fff5f5; padding:14px; display:grid; gap:10px; }
+  .ann .h { font-size:13px; letter-spacing:.1em; text-transform:uppercase; font-weight:800; color:#c62828; }
+  .ann .tx { white-space:pre-line; font-size:18px; line-height:1.4; font-weight:700; color:#c62828; overflow-wrap:anywhere; }
+  .ann button { background:#c62828; border-color:#c62828; color:#fff; padding:16px 10px; font-size:14px; font-weight:800; }
+  .ann .hint { font-size:12px; color:#8a2020; text-align:center; }
+  button.locked { opacity:.3; }
+  .lockmsg { color:#c62828; font-weight:700; font-size:13px; text-align:center; }
+  .shake { animation:shake .4s; }
+  @keyframes shake { 0%,100% { transform:translateX(0); } 25% { transform:translateX(-6px); } 75% { transform:translateX(6px); } }
 </style>
 </head>
 <body>
 <div class="appbar"><div class="logo" role="img" aria-label="boca room"></div></div>
 
-<!-- Выбор сотрудника (первый запуск) -->
+<!-- –Т—Л–±–Њ—А —Б–Њ—В—А—Г–і–љ–Є–Ї–∞ (–њ–µ—А–≤—Л–є –Ј–∞–њ—Г—Б–Ї) -->
 <section id="scr-pick" class="screen">
-  <h1>Кто вы?</h1>
-  <div class="muted">Выберите себя из списка. Это делается один раз: телефон привяжется к вам.</div>
-  <input id="search" type="search" placeholder="Поиск по фамилии" autocomplete="off">
+  <h1>–Ъ—В–Њ –≤—Л?</h1>
+  <div class="muted">–Т—Л–±–µ—А–Є—В–µ —Б–µ–±—П –Є–Ј —Б–њ–Є—Б–Ї–∞. –≠—В–Њ –і–µ–ї–∞–µ—В—Б—П –Њ–і–Є–љ —А–∞–Ј: —В–µ–ї–µ—Д–Њ–љ –њ—А–Є–≤—П–ґ–µ—В—Б—П –Ї –≤–∞–Љ.</div>
+  <input id="search" type="search" placeholder="–Я–Њ–Є—Б–Ї –њ–Њ —Д–∞–Љ–Є–ї–Є–Є" autocomplete="off">
   <div id="names" class="list"></div>
   <div id="pick-msg" class="err"></div>
 </section>
@@ -114,70 +119,71 @@
 <!-- PIN -->
 <section id="scr-pin" class="screen">
   <h1 id="pin-name"></h1>
-  <div class="muted">Введите ваш PIN</div>
+  <div class="muted">–Т–≤–µ–і–Є—В–µ –≤–∞—И PIN</div>
   <div id="pin-dots" class="card pin"></div>
   <div id="pin-msg" class="err center"></div>
   <div class="pad" id="pad"></div>
-  <button id="pin-ok" disabled>Войти</button>
-  <button id="pin-offline" class="ghost" style="display:none">Нет связи: продолжить без сети</button>
-  <button id="pin-change" class="link">Это не я</button>
+  <button id="pin-ok" disabled>–Т–Њ–є—В–Є</button>
+  <button id="pin-offline" class="ghost" style="display:none">–Э–µ—В —Б–≤—П–Ј–Є: –њ—А–Њ–і–Њ–ї–ґ–Є—В—М –±–µ–Ј —Б–µ—В–Є</button>
+  <button id="pin-change" class="link">–≠—В–Њ –љ–µ —П</button>
 </section>
 
-<!-- Главный экран -->
+<!-- –У–ї–∞–≤–љ—Л–є —Н–Ї—А–∞–љ -->
 <section id="scr-main" class="screen">
   <div class="status-line">
     <div><h1 id="m-name"></h1><div class="muted" id="m-dept"></div></div>
-    <button id="m-lock" class="link">Выйти</button>
+    <button id="m-lock" class="link">–Т—Л–є—В–Є</button>
   </div>
-  <div class="today" aria-label="Сегодня">
-    <div><span>Приход сегодня</span><b id="m-in">—</b></div>
-    <div><span>Уход</span><b id="m-out">—</b></div>
+  <div class="today" aria-label="–°–µ–≥–Њ–і–љ—П">
+    <div><span>–Я—А–Є—Е–Њ–і —Б–µ–≥–Њ–і–љ—П</span><b id="m-in">вАФ</b></div>
+    <div><span>–£—Е–Њ–і</span><b id="m-out">вАФ</b></div>
   </div>
   <div id="m-rewards" class="card" style="display:none"></div>
   <div id="m-ann" style="display:grid;gap:10px"></div>
   <div id="m-queue" class="warn" style="display:none"></div>
   <div id="m-failed" class="warn" style="display:none"></div>
+  <div id="m-lock" class="lockmsg" style="display:none">–І—В–Њ–±—Л –Њ—В–Љ–µ—В–Є—В—М –њ—А–Є—Е–Њ–і –Є–ї–Є —Г—Е–Њ–і, —Б–љ–∞—З–∞–ї–∞ –љ–∞–ґ–Љ–Є—В–µ ¬ЂвЬУ –ѓ –њ—А–Њ—З–Є—В–∞–ї(–∞)¬ї –≤ –Њ–±—К—П–≤–ї–µ–љ–Є–Є –≤—Л—И–µ</div>
   <div class="row">
-    <button class="big in" id="b-in">Приход</button>
-    <button class="big out" id="b-out">Уход</button>
+    <button class="big in" id="b-in">–Я—А–Є—Е–Њ–і</button>
+    <button class="big out" id="b-out">–£—Е–Њ–і</button>
   </div>
-  <button class="ghost" id="b-req">Заявка руководителю</button>
-  <button class="ghost" id="b-hours">Мои часы</button>
+  <button class="ghost" id="b-req">–Ч–∞—П–≤–Ї–∞ —А—Г–Ї–Њ–≤–Њ–і–Є—В–µ–ї—О</button>
+  <button class="ghost" id="b-hours">–Ь–Њ–Є —З–∞—Б—Л</button>
   <div id="m-reqs" class="card" style="display:none"></div>
   <div class="spacer"></div>
   <div class="muted center" id="m-online"></div>
 </section>
 
-<!-- Мои часы за период -->
+<!-- –Ь–Њ–Є —З–∞—Б—Л –Ј–∞ –њ–µ—А–Є–Њ–і -->
 <section id="scr-hours" class="screen">
   <div class="status-line">
-    <h2>Мои часы</h2>
-    <button id="h-back" class="link">Назад</button>
+    <h2>–Ь–Њ–Є —З–∞—Б—Л</h2>
+    <button id="h-back" class="link">–Э–∞–Ј–∞–і</button>
   </div>
   <div class="period-nav">
-    <button id="h-prev" class="ghost" aria-label="Предыдущий период">‹</button>
+    <button id="h-prev" class="ghost" aria-label="–Я—А–µ–і—Л–і—Г—Й–Є–є –њ–µ—А–Є–Њ–і">вАє</button>
     <div id="h-label" class="center"></div>
-    <button id="h-next" class="ghost" aria-label="Следующий период">›</button>
+    <button id="h-next" class="ghost" aria-label="–°–ї–µ–і—Г—О—Й–Є–є –њ–µ—А–Є–Њ–і">вАЇ</button>
   </div>
   <div id="h-sum" class="card hsum"></div>
   <div id="h-msg" class="muted center"></div>
   <div id="h-days" class="card hdays"></div>
-  <div class="muted center" style="font-size:13px">«П» — нет отметки в рабочий день, «?» — смена не закрыта, О/Б/Г — отпуск, больничный, отгул. Ошибка? Подайте заявку.</div>
+  <div class="muted center" style="font-size:13px">¬Ђ–Я¬ї вАФ –љ–µ—В –Њ—В–Љ–µ—В–Ї–Є –≤ —А–∞–±–Њ—З–Є–є –і–µ–љ—М, ¬Ђ?¬ї вАФ —Б–Љ–µ–љ–∞ –љ–µ –Ј–∞–Ї—А—Л—В–∞, –Ю/–С/–У вАФ –Њ—В–њ—Г—Б–Ї, –±–Њ–ї—М–љ–Є—З–љ—Л–є, –Њ—В–≥—Г–ї. –Ю—И–Є–±–Ї–∞? –Я–Њ–і–∞–є—В–µ –Ј–∞—П–≤–Ї—Г.</div>
 </section>
 
-<!-- Отметка: селфи + геолокация -->
+<!-- –Ю—В–Љ–µ—В–Ї–∞: —Б–µ–ї—Д–Є + –≥–µ–Њ–ї–Њ–Ї–∞—Ж–Є—П -->
 <section id="scr-punch" class="screen">
   <h2 id="p-title"></h2>
   <video id="cam" playsinline muted autoplay></video>
   <input id="file" type="file" accept="image/*" capture="user" style="display:none">
   <div id="p-geo" class="muted"></div>
   <div id="p-msg" class="err"></div>
-  <button id="p-shot">Сфотографироваться и отметить</button>
-  <button id="p-file" class="ghost" style="display:none">Сделать фото</button>
-  <button id="p-cancel" class="link">Отмена</button>
+  <button id="p-shot">–°—Д–Њ—В–Њ–≥—А–∞—Д–Є—А–Њ–≤–∞—В—М—Б—П –Є –Њ—В–Љ–µ—В–Є—В—М</button>
+  <button id="p-file" class="ghost" style="display:none">–°–і–µ–ї–∞—В—М —Д–Њ—В–Њ</button>
+  <button id="p-cancel" class="link">–Ю—В–Љ–µ–љ–∞</button>
 </section>
 
-<!-- Результат -->
+<!-- –†–µ–Ј—Г–ї—М—В–∞—В -->
 <section id="scr-result" class="screen">
   <div class="spacer"></div>
   <div id="r-icon" class="big-icon"></div>
@@ -185,33 +191,33 @@
   <h1 id="r-title" class="center"></h1>
   <div id="r-text" class="center"></div>
   <div class="spacer"></div>
-  <button id="r-ok">Готово</button>
+  <button id="r-ok">–У–Њ—В–Њ–≤–Њ</button>
 </section>
 
-<!-- Заявка -->
+<!-- –Ч–∞—П–≤–Ї–∞ -->
 <section id="scr-req" class="screen">
-  <h2>Заявка руководителю</h2>
+  <h2>–Ч–∞—П–≤–Ї–∞ —А—Г–Ї–Њ–≤–Њ–і–Є—В–µ–ї—О</h2>
   <div class="card">
-    <label>Вид</label>
+    <label>–Т–Є–і</label>
     <select id="q-kind">
-      <option>Исправление</option><option>Отпуск</option><option>Больничный</option><option>Отгул</option>
+      <option>–Ш—Б–њ—А–∞–≤–ї–µ–љ–Є–µ</option><option>–Ю—В–њ—Г—Б–Ї</option><option>–С–Њ–ї—М–љ–Є—З–љ—Л–є</option><option>–Ю—В–≥—Г–ї</option>
     </select>
-    <label id="q-from-l">Дата</label>
+    <label id="q-from-l">–Ф–∞—В–∞</label>
     <input id="q-from" type="date">
-    <div id="q-to-w" style="display:none"><label>По дату</label><input id="q-to" type="date"></div>
+    <div id="q-to-w" style="display:none"><label>–Я–Њ –і–∞—В—Г</label><input id="q-to" type="date"></div>
     <div id="q-times">
       <div class="row">
-        <div><label>Время прихода</label><input id="q-in" type="time"></div>
-        <div><label>Время ухода</label><input id="q-out" type="time"></div>
+        <div><label>–Т—А–µ–Љ—П –њ—А–Є—Е–Њ–і–∞</label><input id="q-in" type="time"></div>
+        <div><label>–Т—А–µ–Љ—П —Г—Е–Њ–і–∞</label><input id="q-out" type="time"></div>
       </div>
-      <div class="muted" style="margin-top:6px">Заполните только то, что нужно исправить.</div>
+      <div class="muted" style="margin-top:6px">–Ч–∞–њ–Њ–ї–љ–Є—В–µ —В–Њ–ї—М–Ї–Њ —В–Њ, —З—В–Њ –љ—Г–ґ–љ–Њ –Є—Б–њ—А–∞–≤–Є—В—М.</div>
     </div>
-    <label>Комментарий</label>
-    <textarea id="q-comment" rows="3" maxlength="300" placeholder="Например: забыл отметить уход, телефон разрядился"></textarea>
+    <label>–Ъ–Њ–Љ–Љ–µ–љ—В–∞—А–Є–є</label>
+    <textarea id="q-comment" rows="3" maxlength="300" placeholder="–Э–∞–њ—А–Є–Љ–µ—А: –Ј–∞–±—Л–ї –Њ—В–Љ–µ—В–Є—В—М —Г—Е–Њ–і, —В–µ–ї–µ—Д–Њ–љ —А–∞–Ј—А—П–і–Є–ї—Б—П"></textarea>
   </div>
   <div id="q-msg"></div>
-  <button id="q-send">Отправить</button>
-  <button id="q-cancel" class="link">Назад</button>
+  <button id="q-send">–Ю—В–њ—А–∞–≤–Є—В—М</button>
+  <button id="q-cancel" class="link">–Э–∞–Ј–∞–і</button>
 </section>
 
 <script src="config.js"></script>
@@ -226,7 +232,7 @@ var LS = {
   set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
 
-// ---------- Устройство ----------
+// ---------- –£—Б—В—А–Њ–є—Б—В–≤–Њ ----------
 var deviceId = LS.get('deviceId', null);
 if (!deviceId) {
   deviceId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
@@ -234,7 +240,7 @@ if (!deviceId) {
   LS.set('deviceId', deviceId);
 }
 
-// ---------- Состояние ----------
+// ---------- –°–Њ—Б—В–Њ—П–љ–Є–µ ----------
 var empName = LS.get('empName', null);
 var session = null;          // {name, pin, dept, today, requests, photoRequired}
 var idleTimer = null;
@@ -242,7 +248,7 @@ var pinBuf = '';
 var camStream = null;
 var punchType = null;
 
-// ---------- Экраны ----------
+// ---------- –≠–Ї—А–∞–љ—Л ----------
 function show(id) {
   Array.prototype.forEach.call(document.querySelectorAll('.screen'), function (s) { s.classList.remove('active'); });
   $('scr-' + id).classList.add('active');
@@ -262,15 +268,15 @@ function api(action, data) {
   var body = Object.assign({ key: CFG.APP_KEY, action: action, device: deviceId }, data || {});
   return fetch(CFG.API_URL, { method: 'POST', body: JSON.stringify(body), signal: ctrl.signal, redirect: 'follow' })
     .then(function (r) { return r.json(); })
-    .catch(function () { return { ok: false, network: true, message: 'Нет связи с сервером.' }; })
+    .catch(function () { return { ok: false, network: true, message: '–Э–µ—В —Б–≤—П–Ј–Є —Б —Б–µ—А–≤–µ—А–Њ–Љ.' }; })
     .then(function (j) { clearTimeout(t); return j; });
 }
 
 function configured() {
-  return CFG.API_URL && CFG.APP_KEY && CFG.API_URL.indexOf('ВСТАВЬТЕ') < 0 && CFG.APP_KEY.indexOf('ВСТАВЬТЕ') < 0;
+  return CFG.API_URL && CFG.APP_KEY && CFG.API_URL.indexOf('–Т–°–Ґ–Р–Т–ђ–Ґ–Х') < 0 && CFG.APP_KEY.indexOf('–Т–°–Ґ–Р–Т–ђ–Ґ–Х') < 0;
 }
 
-// ---------- Выбор сотрудника ----------
+// ---------- –Т—Л–±–Њ—А —Б–Њ—В—А—Г–і–љ–Є–Ї–∞ ----------
 var allNames = [];
 function loadNames() {
   $('pick-msg').textContent = '';
@@ -278,7 +284,7 @@ function loadNames() {
     if (r.ok) { allNames = r.names; LS.set('names', allNames); }
     else {
       allNames = LS.get('names', []);
-      $('pick-msg').textContent = r.message || 'Не удалось загрузить список.';
+      $('pick-msg').textContent = r.message || '–Э–µ —Г–і–∞–ї–Њ—Б—М –Ј–∞–≥—А—Г–Ј–Є—В—М —Б–њ–Є—Б–Њ–Ї.';
     }
     renderNames();
   });
@@ -299,10 +305,10 @@ $('search').addEventListener('input', renderNames);
 // ---------- PIN ----------
 (function buildPad() {
   var pad = $('pad');
-  ['1','2','3','4','5','6','7','8','9','⌫','0','OK'].forEach(function (k) {
-    var b = el('button', null, k === 'OK' ? '✓' : k);
+  ['1','2','3','4','5','6','7','8','9','вМЂ','0','OK'].forEach(function (k) {
+    var b = el('button', null, k === 'OK' ? 'вЬУ' : k);
     b.onclick = function () {
-      if (k === '⌫') pinBuf = pinBuf.slice(0, -1);
+      if (k === 'вМЂ') pinBuf = pinBuf.slice(0, -1);
       else if (k === 'OK') { submitPin(); return; }
       else if (pinBuf.length < 6) pinBuf += k;
       drawPin();
@@ -311,7 +317,7 @@ $('search').addEventListener('input', renderNames);
   });
 })();
 function drawPin() {
-  $('pin-dots').textContent = pinBuf.replace(/./g, '●') || ' ';
+  $('pin-dots').textContent = pinBuf.replace(/./g, 'вЧП') || ' ';
   $('pin-ok').disabled = pinBuf.length < 4;
 }
 function toPin(msg) {
@@ -323,16 +329,16 @@ function toPin(msg) {
 }
 function submitPin() {
   if (pinBuf.length < 4) return;
-  $('pin-ok').disabled = true; $('pin-msg').textContent = 'Проверяем…';
+  $('pin-ok').disabled = true; $('pin-msg').textContent = '–Я—А–Њ–≤–µ—А—П–µ–ЉвА¶';
   api('status', { name: empName, pin: pinBuf }).then(function (r) {
     if (r.ok) { session = { name: r.name, pin: pinBuf, dept: r.dept, today: r.today, requests: r.requests, photoRequired: r.photoRequired, streak: r.streak, badges: r.badges, ann: r.announcements || [] }; toMain(); }
     else if (r.network) {
-      $('pin-msg').textContent = 'Нет связи с сервером.';
+      $('pin-msg').textContent = '–Э–µ—В —Б–≤—П–Ј–Є —Б —Б–µ—А–≤–µ—А–Њ–Љ.';
       $('pin-offline').style.display = 'block';
       $('pin-ok').disabled = false;
     } else {
       pinBuf = ''; drawPin();
-      $('pin-msg').textContent = r.message || 'Ошибка';
+      $('pin-msg').textContent = r.message || '–Ю—И–Є–±–Ї–∞';
     }
   });
 }
@@ -343,7 +349,7 @@ $('pin-offline').onclick = function () {
   toMain();
 };
 
-// ---------- Главный экран ----------
+// ---------- –У–ї–∞–≤–љ—Л–є —Н–Ї—А–∞–љ ----------
 function resetIdle() {
   clearTimeout(idleTimer);
   idleTimer = setTimeout(function () { if (session) toPin(); }, 5 * 60 * 1000);
@@ -363,8 +369,8 @@ function toMain() {
 }
 function drawToday() {
   var t = session.today;
-  $('m-in').textContent = t && t.in ? t.in : '—';
-  $('m-out').textContent = t && t.out ? t.out : '—';
+  $('m-in').textContent = t && t.in ? t.in : 'вАФ';
+  $('m-out').textContent = t && t.out ? t.out : 'вАФ';
 }
 function refreshStatus() {
   if (!session) return;
@@ -373,28 +379,36 @@ function refreshStatus() {
     else if (!r.network) toPin(r.message);
   });
 }
-function updateOnline() { $('m-online').textContent = navigator.onLine ? '' : 'Нет сети. Отметки сохранятся и отправятся позже.'; }
+function updateOnline() { $('m-online').textContent = navigator.onLine ? '' : '–Э–µ—В —Б–µ—В–Є. –Ю—В–Љ–µ—В–Ї–Є —Б–Њ—Е—А–∞–љ—П—В—Б—П –Є –Њ—В–њ—А–∞–≤—П—В—Б—П –њ–Њ–Ј–ґ–µ.'; }
 window.addEventListener('online', function () { updateOnline(); syncQueue(); if (session) refreshStatus(); });
 window.addEventListener('offline', updateOnline);
 
 $('m-lock').onclick = function () { toPin(); };
-$('b-in').onclick = function () { startPunch('Приход'); };
-$('b-out').onclick = function () { startPunch('Уход'); };
+// –Я–Њ–Ї–∞ –µ—Б—В—М –љ–µ–њ—А–Њ—З–Є—В–∞–љ–љ–Њ–µ –Њ–±—К—П–≤–ї–µ–љ–Є–µ, –Њ—В–Љ–µ—В–Є—В—М—Б—П –љ–µ–ї—М–Ј—П: –њ–Њ–Ї–∞–Ј—Л–≤–∞–µ–Љ –њ–Њ–і—Б–Ї–∞–Ј–Ї—Г –Є –њ—А–Њ–Ї—А—Г—З–Є–≤–∞–µ–Љ –Ї –Њ–±—К—П–≤–ї–µ–љ–Є—О
+function annLocked() {
+  if (!session || !session.ann || !session.ann.length) return false;
+  var box = $('m-ann');
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+  return true;
+}
+$('b-in').onclick = function () { if (!annLocked()) startPunch('–Я—А–Є—Е–Њ–і'); };
+$('b-out').onclick = function () { if (!annLocked()) startPunch('–£—Е–Њ–і'); };
 
-// ---------- Мои часы ----------
+// ---------- –Ь–Њ–Є —З–∞—Б—Л ----------
 var hoursFrom = '';
 $('b-hours').onclick = function () { hoursFrom = ''; show('hours'); loadHours(); };
 $('h-back').onclick = function () { show('main'); };
 $('h-prev').onclick = function () { if (this.dataset.to) { hoursFrom = this.dataset.to; loadHours(); } };
 $('h-next').onclick = function () { if (this.dataset.to) { hoursFrom = this.dataset.to; loadHours(); } };
 function loadHours() {
-  $('h-msg').textContent = 'Загружаем…';
+  $('h-msg').textContent = '–Ч–∞–≥—А—Г–ґ–∞–µ–ЉвА¶';
   $('h-prev').disabled = true; $('h-next').disabled = true;
   api('hours', { name: session.name, pin: session.pin, from: hoursFrom }).then(function (r) {
     if (!r.ok) {
       if (r.code === 'bad_pin' || r.code === 'locked' || r.code === 'device_mismatch' || r.code === 'device_taken') { toPin(r.message); return; }
-      $('h-msg').textContent = r.network ? 'Нет связи. Часы можно посмотреть, когда появится интернет.'
-        : (r.code === 'bad_action' ? 'Эта функция ещё не включена на сервере.' : (r.message || 'Ошибка'));
+      $('h-msg').textContent = r.network ? '–Э–µ—В —Б–≤—П–Ј–Є. –І–∞—Б—Л –Љ–Њ–ґ–љ–Њ –њ–Њ—Б–Љ–Њ—В—А–µ—В—М, –Ї–Њ–≥–і–∞ –њ–Њ—П–≤–Є—В—Б—П –Є–љ—В–µ—А–љ–µ—В.'
+        : (r.code === 'bad_action' ? '–≠—В–∞ —Д—Г–љ–Ї—Ж–Є—П –µ—Й—С –љ–µ –≤–Ї–ї—О—З–µ–љ–∞ –љ–∞ —Б–µ—А–≤–µ—А–µ.' : (r.message || '–Ю—И–Є–±–Ї–∞'));
       return;
     }
     $('h-msg').textContent = '';
@@ -402,38 +416,42 @@ function loadHours() {
     $('h-prev').dataset.to = r.prev || ''; $('h-prev').disabled = !r.prev;
     $('h-next').dataset.to = r.next || ''; $('h-next').disabled = !r.next;
     var sum = $('h-sum'); sum.textContent = '';
-    [[r.total, 'часов'], [r.worked, 'дней']].forEach(function (x) {
+    [[r.total, '—З–∞—Б–Њ–≤'], [r.worked, '–і–љ–µ–є']].forEach(function (x) {
       var d = el('div'); d.appendChild(el('b', null, String(x[0]))); d.appendChild(el('span', null, x[1])); sum.appendChild(d);
     });
     var box = $('h-days'); box.textContent = '';
     r.days.forEach(function (d) {
       var row = el('div', { 'class': 'hrow' + (d.off ? ' off' : '') + (d.future ? ' future' : '') });
       var dd = el('div', { 'class': 'd' }, d.date); dd.appendChild(el('small', null, d.dow)); row.appendChild(dd);
-      row.appendChild(el('div', { 'class': 't' }, d.in ? d.in + '–' + (d.out || '…') + (d.split ? ' (с перерывом)' : '') : ''));
+      row.appendChild(el('div', { 'class': 't' }, d.in ? d.in + 'вАУ' + (d.out || 'вА¶') + (d.split ? ' (—Б –њ–µ—А–µ—А—Л–≤–Њ–Љ)' : '') : ''));
       var v = d.value, cls = 'v';
-      if (v === 'П') cls += ' bad'; else if (v === '?') cls += ' q'; else if (v === 'О' || v === 'Б' || v === 'Г') cls += ' abs';
+      if (v === '–Я') cls += ' bad'; else if (v === '?') cls += ' q'; else if (v === '–Ю' || v === '–С' || v === '–У') cls += ' abs';
       row.appendChild(el('div', { 'class': cls }, v));
       box.appendChild(row);
     });
   });
 }
 
-// Серия без опозданий и значки (сервер присылает streak и badges; если их нет — блок скрыт)
-// Объявления от руководителя: над кнопками «Приход»/«Уход», пока не нажата «Понятно»
+// –°–µ—А–Є—П –±–µ–Ј –Њ–њ–Њ–Ј–і–∞–љ–Є–є –Є –Ј–љ–∞—З–Ї–Є (—Б–µ—А–≤–µ—А –њ—А–Є—Б—Л–ї–∞–µ—В streak –Є badges; –µ—Б–ї–Є –Є—Е –љ–µ—В вАФ –±–ї–Њ–Ї —Б–Ї—А—Л—В)
+// –Ю–±—К—П–≤–ї–µ–љ–Є—П –Њ—В —А—Г–Ї–Њ–≤–Њ–і–Є—В–µ–ї—П: –љ–∞–і –Ї–љ–Њ–њ–Ї–∞–Љ–Є ¬Ђ–Я—А–Є—Е–Њ–і¬ї/¬Ђ–£—Е–Њ–і¬ї, –њ–Њ–Ї–∞ –љ–µ –љ–∞–ґ–∞—В–∞ ¬Ђ–Я–Њ–љ—П—В–љ–Њ¬ї
 function drawAnn() {
   var box = $('m-ann');
   box.textContent = '';
+  var locked = !!(session && session.ann && session.ann.length);
+  $('b-in').classList.toggle('locked', locked); $('b-out').classList.toggle('locked', locked);
+  $('m-lock').style.display = locked ? 'block' : 'none';
   (session && session.ann || []).forEach(function (a) {
     var card = el('div', { 'class': 'ann' });
-    card.appendChild(el('div', { 'class': 'h' }, 'Объявление' + (a.date ? ' · ' + a.date : '')));
+    card.appendChild(el('div', { 'class': 'h' }, 'вЪ† –Т–∞–ґ–љ–Њ ¬Ј –Њ–±—К—П–≤–ї–µ–љ–Є–µ' + (a.date ? ' –Њ—В ' + a.date : '')));
     card.appendChild(el('div', { 'class': 'tx' }, a.text));
-    var b = el('button', null, 'Понятно');
+    var b = el('button', null, 'вЬУ –ѓ –њ—А–Њ—З–Є—В–∞–ї(–∞)');
     b.onclick = function () {
       session.ann = session.ann.filter(function (x) { return x.id !== a.id; });
       drawAnn();
       api('ack', { name: session.name, pin: session.pin, id: a.id });
     };
     card.appendChild(b);
+    card.appendChild(el('div', { 'class': 'hint' }, '–Э–∞–ґ–Љ–Є—В–µ –Ї–љ–Њ–њ–Ї—Г вАФ —В–∞–Ї —А—Г–Ї–Њ–≤–Њ–і–Є—В–µ–ї—М —Г–Ј–љ–∞–µ—В, —З—В–Њ –≤—Л –њ—А–Њ—З–Є—В–∞–ї–Є'));
     box.appendChild(card);
   });
 }
@@ -443,12 +461,12 @@ function drawRewards() {
   if (!session || session.streak === undefined || session.streak === null) { box.style.display = 'none'; return; }
   var n = session.streak, line = el('div', { 'class': 'streak' });
   var a = n % 10, b = n % 100;
-  var words = (a === 1 && b !== 11) ? 'рабочий день' : (a >= 2 && a <= 4 && (b < 10 || b >= 20)) ? 'рабочих дня' : 'рабочих дней';
+  var words = (a === 1 && b !== 11) ? '—А–∞–±–Њ—З–Є–є –і–µ–љ—М' : (a >= 2 && a <= 4 && (b < 10 || b >= 20)) ? '—А–∞–±–Њ—З–Є—Е –і–љ—П' : '—А–∞–±–Њ—З–Є—Е –і–љ–µ–є';
   if (n > 0) {
     line.appendChild(el('b', null, String(n)));
-    line.appendChild(el('span', null, words + ' подряд без опозданий'));
+    line.appendChild(el('span', null, words + ' –њ–Њ–і—А—П–і –±–µ–Ј –Њ–њ–Њ–Ј–і–∞–љ–Є–є'));
   } else {
-    line.appendChild(el('span', null, 'Приходите вовремя — начнётся серия без опозданий'));
+    line.appendChild(el('span', null, '–Я—А–Є—Е–Њ–і–Є—В–µ –≤–Њ–≤—А–µ–Љ—П вАФ –љ–∞—З–љ—С—В—Б—П —Б–µ—А–Є—П –±–µ–Ј –Њ–њ–Њ–Ј–і–∞–љ–Є–є'));
   }
   box.appendChild(line);
   var list = session.badges || [];
@@ -465,29 +483,29 @@ function drawRequests() {
   box.textContent = '';
   if (!list.length) { box.style.display = 'none'; return; }
   box.style.display = 'block';
-  box.appendChild(el('div', { 'class': 'muted' }, 'Ваши заявки'));
+  box.appendChild(el('div', { 'class': 'muted' }, '–Т–∞—И–Є –Ј–∞—П–≤–Ї–Є'));
   list.forEach(function (q) {
-    var line = el('div', null, '№' + q.id + ' · ' + q.kind + ' · ' + q.from + (q.to !== q.from ? '–' + q.to : '') + ' · ');
-    var st = el('span', { 'class': q.status === 'Одобрено' ? 'ok' : (q.status === 'Отклонено' ? 'err' : 'muted') }, q.status || 'Ожидает');
+    var line = el('div', null, 'вДЦ' + q.id + ' ¬Ј ' + q.kind + ' ¬Ј ' + q.from + (q.to !== q.from ? 'вАУ' + q.to : '') + ' ¬Ј ');
+    var st = el('span', { 'class': q.status === '–Ю–і–Њ–±—А–µ–љ–Њ' ? 'ok' : (q.status === '–Ю—В–Ї–ї–Њ–љ–µ–љ–Њ' ? 'err' : 'muted') }, q.status || '–Ю–ґ–Є–і–∞–µ—В');
     line.appendChild(st); line.style.marginTop = '6px';
     box.appendChild(line);
   });
 }
 
-// ---------- Очередь офлайн ----------
+// ---------- –Ю—З–µ—А–µ–і—М –Њ—Д–ї–∞–є–љ ----------
 function getQueue() { return LS.get('queue', []); }
 function setQueue(q) { LS.set('queue', q); drawQueue(); }
 function drawQueue() {
   var q = getQueue(), box = $('m-queue');
   if (!session) return;
-  if (q.length) { box.style.display = 'block'; box.textContent = 'Ждут отправки: ' + q.length + '. Отправятся автоматически, когда появится сеть.'; }
+  if (q.length) { box.style.display = 'block'; box.textContent = '–Ц–і—Г—В –Њ—В–њ—А–∞–≤–Ї–Є: ' + q.length + '. –Ю—В–њ—А–∞–≤—П—В—Б—П –∞–≤—В–Њ–Љ–∞—В–Є—З–µ—Б–Ї–Є, –Ї–Њ–≥–і–∞ –њ–Њ—П–≤–Є—В—Б—П —Б–µ—В—М.'; }
   else box.style.display = 'none';
   var f = LS.get('failed', []), fb = $('m-failed');
   fb.textContent = '';
   if (f.length) {
     fb.style.display = 'block';
     f.forEach(function (x) { fb.appendChild(el('div', null, x.type + ' ' + x.time + ': ' + x.message)); });
-    var b = el('button', { 'class': 'link' }, 'Скрыть'); b.onclick = function () { LS.set('failed', []); drawQueue(); };
+    var b = el('button', { 'class': 'link' }, '–°–Ї—А—Л—В—М'); b.onclick = function () { LS.set('failed', []); drawQueue(); };
     fb.appendChild(b);
   } else fb.style.display = 'none';
 }
@@ -506,7 +524,7 @@ function syncQueue() {
       q = getQueue(); q.shift(); setQueue(q);
       if (!r.ok && r.code !== 'dup_in') {
         var f = LS.get('failed', []);
-        f.push({ type: item.payload.type, time: item.label, message: r.message || 'Отклонено' });
+        f.push({ type: item.payload.type, time: item.label, message: r.message || '–Ю—В–Ї–ї–Њ–љ–µ–љ–Њ' });
         LS.set('failed', f); drawQueue();
       }
       next();
@@ -514,15 +532,15 @@ function syncQueue() {
   })();
 }
 
-// ---------- Отметка ----------
+// ---------- –Ю—В–Љ–µ—В–Ї–∞ ----------
 function hhmm(d) { return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
 
 function getPos() {
   return new Promise(function (res) {
-    if (!navigator.geolocation) return res({ error: 'Геолокация недоступна' });
+    if (!navigator.geolocation) return res({ error: '–У–µ–Њ–ї–Њ–Ї–∞—Ж–Є—П –љ–µ–і–Њ—Б—В—Г–њ–љ–∞' });
     navigator.geolocation.getCurrentPosition(
       function (p) { res({ lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy }); },
-      function (e) { res({ error: e && e.code === 1 ? 'Геолокация запрещена. Разрешите её в настройках браузера.' : 'Не удалось определить местоположение' }); },
+      function (e) { res({ error: e && e.code === 1 ? '–У–µ–Њ–ї–Њ–Ї–∞—Ж–Є—П –Ј–∞–њ—А–µ—Й–µ–љ–∞. –†–∞–Ј—А–µ—И–Є—В–µ –µ—С –≤ –љ–∞—Б—В—А–Њ–є–Ї–∞—Е –±—А–∞—Г–Ј–µ—А–∞.' : '–Э–µ —Г–і–∞–ї–Њ—Б—М –Њ–њ—А–µ–і–µ–ї–Є—В—М –Љ–µ—Б—В–Њ–њ–Њ–ї–Њ–ґ–µ–љ–Є–µ' }); },
       { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
   });
 }
@@ -530,14 +548,14 @@ function getPos() {
 var geoPromise = null, geoResult = null;
 function startPunch(type) {
   punchType = type;
-  $('p-title').textContent = type + ': селфи';
+  $('p-title').textContent = type + ': —Б–µ–ї—Д–Є';
   $('p-msg').textContent = '';
-  $('p-geo').textContent = 'Определяем местоположение…';
+  $('p-geo').textContent = '–Ю–њ—А–µ–і–µ–ї—П–µ–Љ –Љ–µ—Б—В–Њ–њ–Њ–ї–Њ–ґ–µ–љ–Є–µвА¶';
   $('p-shot').disabled = true; $('p-file').style.display = 'none';
   geoResult = null;
   geoPromise = getPos().then(function (g) {
     geoResult = g;
-    $('p-geo').textContent = g.error ? '⚠ ' + g.error : '📍 Местоположение определено (±' + Math.round(g.acc) + ' м)';
+    $('p-geo').textContent = g.error ? 'вЪ† ' + g.error : 'рЯУН –Ь–µ—Б—В–Њ–њ–Њ–ї–Њ–ґ–µ–љ–Є–µ –Њ–њ—А–µ–і–µ–ї–µ–љ–Њ (¬±' + Math.round(g.acc) + ' –Љ)';
     return g;
   });
   show('punch');
@@ -546,11 +564,11 @@ function startPunch(type) {
 function openCamera() {
   stopCamera();
   var v = $('cam'); v.style.display = 'block';
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { cameraFallback('Камера недоступна в этом браузере.'); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { cameraFallback('–Ъ–∞–Љ–µ—А–∞ –љ–µ–і–Њ—Б—В—Г–њ–љ–∞ –≤ —Н—В–Њ–Љ –±—А–∞—Г–Ј–µ—А–µ.'); return; }
   navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 960 }, height: { ideal: 1280 } }, audio: false })
     .then(function (s) { camStream = s; v.srcObject = s; return v.play().catch(function () {}); })
     .then(function () { $('p-shot').disabled = false; })
-    .catch(function () { cameraFallback('Не удалось включить камеру. Разрешите доступ к камере.'); });
+    .catch(function () { cameraFallback('–Э–µ —Г–і–∞–ї–Њ—Б—М –≤–Ї–ї—О—З–Є—В—М –Ї–∞–Љ–µ—А—Г. –†–∞–Ј—А–µ—И–Є—В–µ –і–Њ—Б—В—Г–њ –Ї –Ї–∞–Љ–µ—А–µ.'); });
 }
 function cameraFallback(msg) {
   $('p-msg').textContent = msg;
@@ -590,7 +608,7 @@ $('p-cancel').onclick = function () { stopCamera(); resetPunchUi(); show('main')
 function finishPunch(photo) {
   stopCamera();
   $('p-shot').disabled = true;
-  $('p-msg').textContent = 'Отправляем…';
+  $('p-msg').textContent = '–Ю—В–њ—А–∞–≤–ї—П–µ–ЉвА¶';
   var now = new Date();
   Promise.resolve(geoPromise).then(function (g) {
     g = g || {};
@@ -605,26 +623,26 @@ function finishPunch(photo) {
       resetPunchUi();
       if (r.network) {
         var q = getQueue();
-        if (q.length >= 15) { showResult(false, 'Нет связи', 'Слишком много неотправленных отметок. Подключитесь к сети.'); return; }
+        if (q.length >= 15) { showResult(false, '–Э–µ—В —Б–≤—П–Ј–Є', '–°–ї–Є—И–Ї–Њ–Љ –Љ–љ–Њ–≥–Њ –љ–µ–Њ—В–њ—А–∞–≤–ї–µ–љ–љ—Л—Е –Њ—В–Љ–µ—В–Њ–Ї. –Я–Њ–і–Ї–ї—О—З–Є—В–µ—Б—М –Ї —Б–µ—В–Є.'); return; }
         q.push({ payload: payload, label: hhmm(now) }); setQueue(q);
-        showResult(true, 'Сохранено без сети', punchType + ' в ' + hhmm(now) + '. Отправится автоматически, когда появится связь.', '↓');
+        showResult(true, '–°–Њ—Е—А–∞–љ–µ–љ–Њ –±–µ–Ј —Б–µ—В–Є', punchType + ' –≤ ' + hhmm(now) + '. –Ю—В–њ—А–∞–≤–Є—В—Б—П –∞–≤—В–Њ–Љ–∞—В–Є—З–µ—Б–Ї–Є, –Ї–Њ–≥–і–∞ –њ–Њ—П–≤–Є—В—Б—П —Б–≤—П–Ј—М.', 'вЖУ');
       } else if (r.ok) {
         if (!session.today) session.today = {};
-        if (punchType === 'Приход') { if (!session.today.in) session.today.in = r.time; session.today.out = null; } else session.today.out = r.time;
+        if (punchType === '–Я—А–Є—Е–Њ–і') { if (!session.today.in) session.today.in = r.time; session.today.out = null; } else session.today.out = r.time;
         if (r.streak !== undefined) { session.streak = r.streak; session.badges = r.badges; }
-        var txt = (r.flags && r.flags.length) ? '⚠ ' + r.flags.join('; ') + (r.cheer ? '\n\n' + r.cheer : '') : (r.cheer || 'Спасибо!');
-        showResult(true, punchType + ' отмечен', txt, (r.cheer && r.cheer.indexOf('Новый значок') >= 0) ? '★' : null, r.time);
+        var txt = (r.flags && r.flags.length) ? 'вЪ† ' + r.flags.join('; ') + (r.cheer ? '\n\n' + r.cheer : '') : (r.cheer || '–°–њ–∞—Б–Є–±–Њ!');
+        showResult(true, punchType + ' –Њ—В–Љ–µ—З–µ–љ', txt, (r.cheer && r.cheer.indexOf('–Э–Њ–≤—Л–є –Ј–љ–∞—З–Њ–Ї') >= 0) ? 'вШЕ' : null, r.time);
       } else if (r.code === 'bad_pin' || r.code === 'locked' || r.code === 'device_mismatch' || r.code === 'device_taken') {
         toPin(r.message);
       } else {
-        showResult(false, 'Не получилось', r.message || 'Ошибка');
+        showResult(false, '–Э–µ –њ–Њ–ї—Г—З–Є–ї–Њ—Б—М', r.message || '–Ю—И–Є–±–Ї–∞');
       }
     });
   });
 }
-// time — крупное время отметки (только для успешной отметки); строка с серией выделяется фирменным цветом
+// time вАФ –Ї—А—Г–њ–љ–Њ–µ –≤—А–µ–Љ—П –Њ—В–Љ–µ—В–Ї–Є (—В–Њ–ї—М–Ї–Њ –і–ї—П —Г—Б–њ–µ—И–љ–Њ–є –Њ—В–Љ–µ—В–Ї–Є); —Б—В—А–Њ–Ї–∞ —Б —Б–µ—А–Є–µ–є –≤—Л–і–µ–ї—П–µ—В—Б—П —Д–Є—А–Љ–µ–љ–љ—Л–Љ —Ж–≤–µ—В–Њ–Љ
 function showResult(ok, title, text, icon, time) {
-  $('r-icon').textContent = icon || (ok ? '✓' : '✕');
+  $('r-icon').textContent = icon || (ok ? 'вЬУ' : 'вЬХ');
   $('r-icon').className = 'big-icon' + (ok ? '' : ' bad');
   $('r-title').textContent = title;
   $('r-title').className = 'center ' + (ok ? 'ok' : 'err');
@@ -632,20 +650,20 @@ function showResult(ok, title, text, icon, time) {
   $('r-time').style.display = time ? 'block' : 'none';
   var box = $('r-text'); box.textContent = '';
   String(text || '').split('\n').forEach(function (line) {
-    var streak = /^🔥\s*/.test(line);
-    box.appendChild(el('div', streak ? { 'class': 'acc' } : null, streak ? line.replace(/^🔥\s*/, '') : (line || ' ')));
+    var streak = /^рЯФ•\s*/.test(line);
+    box.appendChild(el('div', streak ? { 'class': 'acc' } : null, streak ? line.replace(/^рЯФ•\s*/, '') : (line || '¬†')));
   });
   show('result');
 }
 $('r-ok').onclick = function () { if (session) { drawToday(); drawQueue(); show('main'); resetIdle(); refreshStatus(); } else show('pin'); };
 
-// ---------- Заявки ----------
+// ---------- –Ч–∞—П–≤–Ї–Є ----------
 function ymd(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
 function kindChanged() {
-  var corr = $('q-kind').value === 'Исправление';
+  var corr = $('q-kind').value === '–Ш—Б–њ—А–∞–≤–ї–µ–љ–Є–µ';
   $('q-times').style.display = corr ? 'block' : 'none';
   $('q-to-w').style.display = corr ? 'none' : 'block';
-  $('q-from-l').textContent = corr ? 'Дата' : 'С даты';
+  $('q-from-l').textContent = corr ? '–Ф–∞—В–∞' : '–° –і–∞—В—Л';
 }
 $('q-kind').onchange = kindChanged;
 $('b-req').onclick = function () {
@@ -657,7 +675,7 @@ $('b-req').onclick = function () {
 $('q-cancel').onclick = function () { show('main'); };
 $('q-send').onclick = function () {
   var msg = $('q-msg');
-  msg.className = 'muted'; msg.textContent = 'Отправляем…';
+  msg.className = 'muted'; msg.textContent = '–Ю—В–њ—А–∞–≤–ї—П–µ–ЉвА¶';
   $('q-send').disabled = true;
   api('request', {
     name: session.name, pin: session.pin, kind: $('q-kind').value,
@@ -667,11 +685,11 @@ $('q-send').onclick = function () {
     $('q-send').disabled = false;
     if (r.ok) { msg.className = 'ok'; msg.textContent = r.message; setTimeout(function () { show('main'); refreshStatus(); }, 1500); }
     else if (r.code === 'bad_pin' || r.code === 'locked' || r.code === 'device_mismatch') toPin(r.message);
-    else { msg.className = 'err'; msg.textContent = r.network ? 'Для заявки нужна связь с сервером.' : (r.message || 'Ошибка'); }
+    else { msg.className = 'err'; msg.textContent = r.network ? '–Ф–ї—П –Ј–∞—П–≤–Ї–Є –љ—Г–ґ–љ–∞ —Б–≤—П–Ј—М —Б —Б–µ—А–≤–µ—А–Њ–Љ.' : (r.message || '–Ю—И–Є–±–Ї–∞'); }
   });
 };
 
-// ---------- Запуск ----------
+// ---------- –Ч–∞–њ—Г—Б–Ї ----------
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
 }
@@ -679,7 +697,7 @@ if ('serviceWorker' in navigator) {
   if (!configured()) {
     show('pick');
     $('names').textContent = '';
-    $('pick-msg').textContent = 'Приложение не настроено: впишите адрес сервера и ключ в файл config.js.';
+    $('pick-msg').textContent = '–Я—А–Є–ї–Њ–ґ–µ–љ–Є–µ –љ–µ –љ–∞—Б—В—А–Њ–µ–љ–Њ: –≤–њ–Є—И–Є—В–µ –∞–і—А–µ—Б —Б–µ—А–≤–µ—А–∞ –Є –Ї–ї—О—З –≤ —Д–∞–є–ї config.js.';
     return;
   }
   if (empName) toPin(); else { show('pick'); loadNames(); }

@@ -100,6 +100,14 @@
   .ann .hint { font-size:12px; color:#8a2020; text-align:center; }
   button.locked { opacity:.3; }
   .lockmsg { color:#c62828; font-weight:700; font-size:13px; text-align:center; }
+  .bday { background:#111; color:#fff; padding:18px 16px; display:grid; gap:8px; text-align:center; position:relative; overflow:hidden; }
+  .bday .conf { position:absolute; inset:0; pointer-events:none; opacity:.45; background:radial-gradient(circle,#ff8562 2px,transparent 3px) 12px 14px/46px 38px, radial-gradient(circle,#fff 1.5px,transparent 2.5px) 30px 6px/52px 44px; }
+  .bday > div { position:relative; }
+  .bday .em { font-size:34px; line-height:1; }
+  .bday .t { font-size:19px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:var(--coral); }
+  .bday .tx { font-size:13px; line-height:1.5; color:#eee; white-space:pre-line; }
+  .colleague { border:1px solid var(--black); padding:11px 12px; display:flex; gap:10px; align-items:center; font-size:13px; line-height:1.4; }
+  .colleague .em { font-size:24px; }
   .shake { animation:shake .4s; }
   @keyframes shake { 0%,100% { transform:translateX(0); } 25% { transform:translateX(-6px); } 75% { transform:translateX(6px); } }
 </style>
@@ -134,10 +142,12 @@
     <div><h1 id="m-name"></h1><div class="muted" id="m-dept"></div></div>
     <button id="m-lock" class="link">Выйти</button>
   </div>
+  <div id="m-bday"></div>
   <div class="today" aria-label="Сегодня">
     <div><span>Приход сегодня</span><b id="m-in">—</b></div>
     <div><span>Уход</span><b id="m-out">—</b></div>
   </div>
+  <div id="m-bday2"></div>
   <div id="m-rewards" class="card" style="display:none"></div>
   <div id="m-ann" style="display:grid;gap:10px"></div>
   <div id="m-queue" class="warn" style="display:none"></div>
@@ -331,7 +341,7 @@ function submitPin() {
   if (pinBuf.length < 4) return;
   $('pin-ok').disabled = true; $('pin-msg').textContent = 'Проверяем…';
   api('status', { name: empName, pin: pinBuf }).then(function (r) {
-    if (r.ok) { session = { name: r.name, pin: pinBuf, dept: r.dept, today: r.today, requests: r.requests, photoRequired: r.photoRequired, streak: r.streak, badges: r.badges, ann: r.announcements || [] }; toMain(); }
+    if (r.ok) { session = { name: r.name, pin: pinBuf, dept: r.dept, today: r.today, requests: r.requests, photoRequired: r.photoRequired, streak: r.streak, badges: r.badges, ann: r.announcements || [], bday: r.birthday || null, bdays: r.birthdays || [] }; toMain(); }
     else if (r.network) {
       $('pin-msg').textContent = 'Нет связи с сервером.';
       $('pin-offline').style.display = 'block';
@@ -362,7 +372,7 @@ document.addEventListener('visibilitychange', function () {
 function toMain() {
   $('m-name').textContent = session.name;
   $('m-dept').textContent = session.dept || '';
-  drawToday(); drawQueue(); drawRequests(); drawRewards(); drawAnn();
+  drawToday(); drawQueue(); drawRequests(); drawRewards(); drawAnn(); drawBday();
   show('main'); resetIdle();
   updateOnline();
   syncQueue();
@@ -375,7 +385,7 @@ function drawToday() {
 function refreshStatus() {
   if (!session) return;
   api('status', { name: session.name, pin: session.pin }).then(function (r) {
-    if (r.ok) { session.today = r.today; session.requests = r.requests; session.offlineMode = false; session.dept = r.dept; session.photoRequired = r.photoRequired; if (r.streak !== undefined) { session.streak = r.streak; session.badges = r.badges; } if (r.announcements) { session.ann = r.announcements; drawAnn(); } $('m-dept').textContent = r.dept || ''; drawToday(); drawRequests(); drawRewards(); }
+    if (r.ok) { session.today = r.today; session.requests = r.requests; session.offlineMode = false; session.dept = r.dept; session.photoRequired = r.photoRequired; if (r.streak !== undefined) { session.streak = r.streak; session.badges = r.badges; } if (r.announcements) { session.ann = r.announcements; drawAnn(); } if (r.birthdays) { session.bday = r.birthday || null; session.bdays = r.birthdays; drawBday(); } $('m-dept').textContent = r.dept || ''; drawToday(); drawRequests(); drawRewards(); }
     else if (!r.network) toPin(r.message);
   });
 }
@@ -433,6 +443,32 @@ function loadHours() {
 }
 
 // Серия без опозданий и значки (сервер присылает streak и badges; если их нет — блок скрыт)
+// День рождения: праздничная карточка имениннику, строка про коллег — остальным
+function drawBday() {
+  var box = $('m-bday'), side = $('m-bday2');
+  box.textContent = ''; side.textContent = '';
+  if (!session) return;
+  var me = session.bday;
+  if (me) {
+    var c = el('div', { 'class': 'bday' });
+    c.appendChild(el('span', { 'class': 'conf' }));
+    c.appendChild(el('div', { 'class': 'em' }, '🎉'));
+    c.appendChild(el('div', { 'class': 't' }, 'С днём рождения, ' + me.name + '!'));
+    if (me.text) c.appendChild(el('div', { 'class': 'tx' }, me.text));
+    box.appendChild(c);
+  }
+  var list = session.bdays || [];
+  if (list.length) {
+    var row = el('div', { 'class': 'colleague' });
+    row.appendChild(el('div', { 'class': 'em' }, '🎂'));
+    var t = el('div');
+    t.appendChild(document.createTextNode(list.length > 1 ? 'Сегодня дни рождения: ' : 'Сегодня день рождения: '));
+    t.appendChild(el('b', null, list.join(', ')));
+    t.appendChild(document.createTextNode('. Не забудьте поздравить!'));
+    row.appendChild(t);
+    side.appendChild(row);
+  }
+}
 // Объявления от руководителя: над кнопками «Приход»/«Уход», пока не нажата «Понятно»
 function drawAnn() {
   var box = $('m-ann');
